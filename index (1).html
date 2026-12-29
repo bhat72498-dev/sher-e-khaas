@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08151b">
+  <title>SHER E KAAS — The Open World of Kashmir</title>
+  <style>
+    :root { --gold:#e7c477; --ink:#08151b; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { min-height:100vh; color:#fff; background:var(--ink); font-family:Arial,Helvetica,sans-serif; }
+    .hero {
+      min-height:100vh; display:flex; flex-direction:column; position:relative; overflow:hidden;
+      background:
+        linear-gradient(90deg,rgba(3,12,16,.88) 0%,rgba(3,12,16,.48) 55%,rgba(3,12,16,.18) 100%),
+        linear-gradient(0deg,rgba(3,12,16,.75),transparent 45%),
+        url("https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=2000&q=85") center/cover no-repeat;
+    }
+    header { display:flex; justify-content:space-between; align-items:center; gap:20px; padding:25px 7%; background:rgba(0,0,0,.2); }
+    .logo { color:var(--gold); font-size:clamp(20px,3vw,29px); font-weight:900; letter-spacing:4px; }
+    .subtitle { font-size:11px; letter-spacing:3px; color:#eee; text-align:right; }
+    main { width:min(720px,85%); margin:auto 8%; padding:70px 0; }
+    .eyebrow { color:var(--gold); letter-spacing:5px; font-size:12px; font-weight:bold; }
+    h1 { font-size:clamp(52px,10vw,100px); line-height:.92; letter-spacing:-3px; margin:22px 0; }
+    h1 span { color:var(--gold); }
+    .intro { max-width:560px; color:#e0e5e5; line-height:1.8; font-size:16px; }
+    .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:34px; }
+    button { border:1px solid var(--gold); background:var(--gold); color:#101719; padding:15px 24px; font-weight:800; letter-spacing:1px; cursor:pointer; transition:.2s; }
+    button:hover { background:#fff; border-color:#fff; transform:translateY(-2px); }
+    button.outline { background:rgba(0,0,0,.2); color:#fff; }
+    footer { text-align:center; padding:18px; color:#c6cccc; background:rgba(0,0,0,.45); font-size:11px; letter-spacing:2px; }
+    .modal { display:none; position:fixed; inset:0; z-index:5; background:rgba(0,0,0,.82); align-items:center; justify-content:center; padding:20px; }
+    .modal.open { display:flex; }
+    .dialog { width:min(430px,100%); padding:32px; text-align:center; background:#10252d; border:1px solid var(--gold); box-shadow:0 20px 70px #0009; }
+    .dialog h2 { color:var(--gold); margin-bottom:14px; letter-spacing:2px; }
+    .dialog p { color:#dce4e4; line-height:1.7; }
+    .dialog button { margin-top:24px; }
+    @media(max-width:600px) {
+      header { padding:20px 6%; align-items:flex-start; }
+      .subtitle { max-width:125px; line-height:1.6; font-size:9px; }
+      main { margin: auto 7%; padding:55px 0; }
+      .intro { font-size:14px; }
+      .actions button { flex:1 1 42%; padding:14px 10px; font-size:11px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <header>
+      <div class="logo">SHER E KAAS</div>
+      <div class="subtitle">THE OPEN WORLD<br>OF KASHMIR</div>
+    </header>
+
+    <main>
+      <div class="eyebrow">DISCOVER THE PARADISE</div>
+      <h1>SHER E<br><span>KAAS</span></h1>
+      <p class="intro">
+        Welcome to Kashmir. Explore snow-covered mountains, peaceful lakes,
+        green forests and beautiful villages in an open-world adventure.
+        Your journey through the valley starts here.
+      </p>
+      <div class="actions">
+        <button onclick="showPanel('play')">PLAY GAME</button>
+        <button class="outline" onclick="showPanel('multiplayer')">MULTIPLAYER</button>
+        <button class="outline" onclick="showPanel('settings')">SETTINGS</button>
+        <button class="outline" onclick="showPanel('about')">ABOUT</button>
+      </div>
+    </main>
+
+    <footer>SHER E KAAS © 2026 &nbsp; | &nbsp; MADE FOR THE LOVE OF KASHMIR</footer>
+  </div>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="if(event.target===this) closePanel()">
+    <div class="dialog">
+      <h2 id="modalTitle"></h2>
+      <p id="modalText"></p>
+      <button onclick="closePanel()">CLOSE</button>
+    </div>
+  </div>
+
+  <script>
+    const panels = {
+      play: ["GAME COMING SOON", "The game world is being built. This homepage is the first step toward exploring Kashmir."],
+      multiplayer: ["MULTIPLAYER", "Online multiplayer for 1–4 players is planned. Multiplayer is not active in this preview."],
+      settings: ["SETTINGS", "Game settings will be available here as development continues."],
+      about: ["ABOUT SHER E KAAS", "SHER E KAAS is an open-world Kashmir game concept. Explore, discover and experience the beauty of the valley."]
+    };
+    function showPanel(key) {
+      document.getElementById("modalTitle").textContent = panels[key][0];
+      document.getElementById("modalText").textContent = panels[key][1];
+      document.getElementById("modal").classList.add("open");
+    }
+    function closePanel() {
+      document.getElementById("modal").classList.remove("open");
+    }
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") closePanel();
+    });
+  </script>
+</body>
+</html>
